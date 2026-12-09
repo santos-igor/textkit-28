@@ -10,6 +10,11 @@ class SlugTest(unittest.TestCase):
     def test_drops_punctuation(self):
         self.assertEqual(slugify("what's new?"), "what-s-new")
 
+    def test_returns_lowercase_slugs(self):
+        self.assertEqual(slugify("Hello World"), "hello-world")
+        self.assertEqual(slugify("UPPER CASE"), "upper-case")
+        self.assertEqual(slugify("Mixed Case Title"), "mixed-case-title")
+
 
 if __name__ == "__main__":
     unittest.main()
